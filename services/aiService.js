@@ -17,13 +17,13 @@ const analyzeImage = async (file) => {
         });
 
         const response = await axios.post(
-            "http://127.0.0.1:8000/analyze",
-            form,
-            {
-                headers: form.getHeaders(),
-                maxBodyLength: Infinity
-            }
-        );
+    process.env.AI_API_URL,
+    form,
+    {
+        headers: form.getHeaders(),
+        maxBodyLength: Infinity
+    }
+);
 
         return response.data;
 
